@@ -1,0 +1,172 @@
+{
+  "name": "genbank-growth",
+  "title": "GenBank DNA Sequence Database Size since 1982",
+  "description": "GenBank, the world's public database of DNA sequences, has doubled in size roughly every two years since 1982, from 680,000 bases to 10 trillion in December 2026, and it has grown fourteenfold since 2020. The number of bases and sequences in every GenBank release since 1982, and in the whole-genome shotgun (WGS) collection since 2002, from NCBI. Updated monthly.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+      "title": "Public domain: NCBI release statistics are a work of the US federal government (National Library of Medicine); NCBI places no restrictions on their use"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Center for Biotechnology Information (NCBI), GenBank and WGS Statistics",
+      "path": "https://www.ncbi.nlm.nih.gov/genbank/statistics/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "genbank-releases",
+      "path": "data/genbank-releases.csv",
+      "title": "Bases and sequences in every GenBank release",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "release"
+        ],
+        "fields": [
+          {
+            "name": "release",
+            "type": "string",
+            "description": "GenBank release number (a few interim releases have a decimal, such as 57.1)."
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "description": "Month of the release, YYYY-MM."
+          },
+          {
+            "name": "genbank_bases",
+            "type": "integer",
+            "description": "Bases (nucleotides) in the traditional GenBank divisions."
+          },
+          {
+            "name": "genbank_sequences",
+            "type": "integer",
+            "description": "Sequence records in the traditional GenBank divisions."
+          },
+          {
+            "name": "wgs_bases",
+            "type": "integer",
+            "description": "Bases in whole-genome shotgun (WGS) sequencing projects, distributed separately; blank before 2002."
+          },
+          {
+            "name": "wgs_sequences",
+            "type": "integer",
+            "description": "Sequence records in WGS projects; blank before 2002."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "bases",
+      "title": "GenBank has doubled in size roughly every two years since 1982",
+      "description": "Bases in each GenBank release and in the whole-genome shotgun (WGS) collection, log scale, 1982-2026 (NCBI).",
+      "resources": [
+        "genbank-releases"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toDate(datum.date + '-01')",
+            "as": "month"
+          },
+          {
+            "fold": [
+              "genbank_bases",
+              "wgs_bases"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "filter": "datum.v != null && datum.v !== '' && toNumber(datum.v) > 0"
+          },
+          {
+            "calculate": "toNumber(datum.v)",
+            "as": "bases"
+          },
+          {
+            "calculate": "datum.k == 'genbank_bases' ? 'GenBank' : 'Whole-genome shotgun (WGS)'",
+            "as": "Collection"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 10
+            }
+          },
+          "y": {
+            "field": "bases",
+            "type": "quantitative",
+            "scale": {
+              "type": "log"
+            },
+            "axis": {
+              "title": "Bases (log scale)",
+              "format": ".0s"
+            }
+          },
+          "color": {
+            "field": "Collection",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "GenBank",
+                "Whole-genome shotgun (WGS)"
+              ],
+              "range": [
+                "#111827",
+                "#0f766e"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "release",
+              "title": "Release"
+            },
+            {
+              "field": "date",
+              "title": "Month"
+            },
+            {
+              "field": "Collection"
+            },
+            {
+              "field": "bases",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Bases"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
