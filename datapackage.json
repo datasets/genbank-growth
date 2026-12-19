@@ -1,7 +1,7 @@
 {
   "name": "genbank-growth",
   "title": "GenBank DNA Sequence Database Size since 1982",
-  "description": "GenBank, the world's public database of DNA sequences, has doubled in size roughly every two years since 1982, from 680,000 bases to 10 trillion in December 2026, and it has grown fourteenfold since 2020. The number of bases and sequences in every GenBank release since 1982, and in the whole-genome shotgun (WGS) collection since 2002, from NCBI. Updated monthly.",
+  "description": "GenBank, the world's public database of DNA sequences, has doubled in size on average every two years since 1982, from 680,000 bases to 10 trillion in December 2026, and it has grown fourteenfold since 2020. The number of bases and sequences in every GenBank release since 1982, and in the whole-genome shotgun (WGS) collection since 2002, from NCBI. Updated monthly.",
   "licenses": [
     {
       "name": "US-PD",
@@ -70,7 +70,7 @@
   "views": [
     {
       "name": "bases",
-      "title": "GenBank has doubled in size roughly every two years since 1982",
+      "title": "GenBank has doubled in size on average every two years since 1982",
       "description": "Bases in each GenBank release and in the whole-genome shotgun (WGS) collection, log scale, 1982-2026 (NCBI).",
       "resources": [
         "genbank-releases"

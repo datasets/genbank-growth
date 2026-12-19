@@ -1,10 +1,10 @@
-GenBank, the world's public database of DNA sequences, has doubled in size roughly every two years since 1982. Its first public release held 680,000 bases; the release of December 2026 held 10 trillion, and the separate collection of whole-genome shotgun (WGS) sequencing projects another 57 trillion. This dataset gives the number of bases and sequences in every GenBank release since 1982, from the National Center for Biotechnology Information (NCBI).
+GenBank, the world's public database of DNA sequences, has doubled in size on average every two years since 1982, fast until about 2002, slowly until 2020 and fast again since. Its earliest release in NCBI's statistics, in December 1982, held 680,000 bases; the release of December 2026 held 10 trillion, and the separate collection of whole-genome shotgun (WGS) sequencing projects another 57 trillion. This dataset gives the number of bases and sequences in every GenBank release since 1982, from the National Center for Biotechnology Information (NCBI).
 
 ## What stands out
 
 - **Growth has sped up again**: GenBank grew fourteenfold between December 2020 (0.7 trillion bases) and December 2026 (10 trillion), much faster than in the decade before.
 - **Records have grown longer, not just more numerous**: the number of sequences rose only by about a fifth over those six years, from 221 million to 271 million, so the average record grew from about 3,300 bases to 37,000.
-- **Most sequence data now sits outside traditional GenBank**: the WGS collection, started in 2002, is about five and a half times as large.
+- **Most sequence data now sits outside traditional GenBank**: the WGS collection, started in 2002, is nearly six times as large.
 
 ## Data
 
